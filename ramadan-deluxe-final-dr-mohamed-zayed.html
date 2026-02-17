@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان كريم | د. محمد زايد</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Tahoma, Arial, sans-serif;
+  background:linear-gradient(160deg,#141322,#1d1b2e,#2a283d);
+  color:#f3f2ff;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Stars */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+/* Crescent */
+.crescent{
+  position:absolute;
+  top:8%;
+  left:50%;
+  transform:translateX(-50%);
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #fff4c9,#ffd36a,#ffb347);
+  box-shadow:0 0 70px rgba(255,211,106,.6),
+             inset -20px 20px 50px rgba(0,0,0,.5);
+}
+.crescent::after{
+  content:"";
+  position:absolute;
+  top:0;
+  right:-65px;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  background:linear-gradient(160deg,#141322,#1d1b2e,#2a283d);
+}
+
+/* Card */
+.card{
+  position:relative;
+  z-index:2;
+  margin:280px auto 60px;
+  width:90%;
+  max-width:720px;
+  padding:35px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(15px);
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 35px 70px rgba(0,0,0,.6);
+  animation:fade 1.3s ease forwards;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+  font-size:34px;
+  margin-bottom:18px;
+  background:linear-gradient(90deg,#fff4c9,#ffd36a,#ffb347);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+p{line-height:1.9;margin-bottom:20px}
+
+ul{list-style:none;padding:0;margin:20px 0}
+ul li{margin:10px 0;font-size:17px;color:#ddd}
+
+/* Lantern Divider */
+.lantern-divider{
+  font-size:30px;
+  margin:25px 0;
+  letter-spacing:12px;
+  animation:lanternGlow 2s infinite alternate;
+}
+
+@keyframes lanternGlow{
+  from{text-shadow:0 0 10px #ffd36a;}
+  to{text-shadow:0 0 40px #ffb347;}
+}
+
+/* Signature Blinking Glow */
+.signature{
+  margin-top:30px;
+  padding-top:18px;
+  border-top:1px dashed rgba(255,255,255,.35);
+  font-size:24px;
+  font-weight:bold;
+  animation:signaturePulse 2s infinite;
+}
+
+@keyframes signaturePulse{
+  0%{color:#ffd36a;text-shadow:0 0 5px #ffd36a;}
+  50%{color:#ffffff;text-shadow:0 0 35px #fff4c9,0 0 60px #ffd36a;}
+  100%{color:#ffd36a;text-shadow:0 0 5px #ffd36a;}
+}
+
+@media(max-width:600px){
+  .crescent{width:220px;height:220px}
+  .crescent::after{width:220px;height:220px;right:-45px}
+  .card{margin-top:220px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="crescent"></div>
+
+<div class="card">
+  <h1>🌙 مبارك عليكم شهر رمضان الكريم 🌙</h1>
+
+  <p>
+    نسأل الله أن يبلغنا وإياكم شهر رمضان، ويعيننا فيه على الصيام والقيام، 
+    ويتقبل منا صالح الأعمال، ويجعلنا من المقبولين الفائزين.
+  </p>
+
+  <div class="lantern-divider">🏮 ✨ 🏮 ✨ 🏮</div>
+
+  <ul>
+    <li>شهر القرآن</li>
+    <li>شهر الرحمة والمغفرة</li>
+    <li>مضاعفة الأجر</li>
+    <li>ليلة القدر خير من ألف شهر</li>
+  </ul>
+
+  <p>
+    اللهم بلغنا رمضان لا فاقدين ولا مفقودين، واكتب لنا فيه القبول والرضا.
+  </p>
+
+  <div class="signature">
+    د. محمد زايد
+  </div>
+
+</div>
+
+<script>
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+
+for(let i=0;i<140;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.6,
+    v:Math.random()*0.6+0.2
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+    s.y+=s.v;
+    if(s.y>canvas.height){s.y=0;s.x=Math.random()*canvas.width}
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
